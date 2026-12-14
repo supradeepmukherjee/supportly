@@ -1,6 +1,7 @@
 import { Agent } from "@openai/agents";
 import { withHandoffPrompt } from "../prompts";
 import { technicalTools } from "../tools/technicalTools";
+import { createInputGuardrail, createOutputGuardrail } from "../guardrails";
 
 export const technicalAgent = new Agent({
     name: 'Technical Agent',
@@ -10,5 +11,7 @@ export const technicalAgent = new Agent({
         Use your tools to find accurate information before answering.
         Keep replies concise and friendly.`),
     model: 'gpt-4o-mini',
-    tools: technicalTools
+    tools: technicalTools,
+    inputGuardrails: [createInputGuardrail("Technical Agent")],
+    outputGuardrails: [createOutputGuardrail("Technical Agent")]
 })

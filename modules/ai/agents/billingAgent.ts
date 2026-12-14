@@ -1,6 +1,7 @@
 import { Agent } from "@openai/agents";
 import { withHandoffPrompt } from "../prompts";
 import { billingTools } from "../tools/billingTools";
+import { createInputGuardrail, createOutputGuardrail } from "../guardrails";
 
 export const billingAgent = new Agent({
     name: 'Billing Agent',
@@ -10,5 +11,7 @@ export const billingAgent = new Agent({
         Use your tools to look up real invoice data before answering.
         Keep replies concise and friendly.`),
     model: 'gpt-4o-mini',
-    tools: billingTools
+    tools: billingTools,
+    inputGuardrails: [createInputGuardrail("Billing Agent")],
+    outputGuardrails: [createOutputGuardrail("Billing Agent")]
 })
