@@ -4,7 +4,7 @@ import { runStreamingSupportChat } from "@/modules/ai/runStreamingChat";
 import { headers } from "next/headers";
 
 const streamHeaders = {
-    "Content-Type": "text/plain; charset=utf-8",
+    "Content-Type": "application/x-ndjson; charset=utf-8",
     "Cache-Control": "no-cache"
 }
 
@@ -21,6 +21,11 @@ export async function POST(req: Request) {
         }
     })
     if (!conversation) return new Response("Conversation not Found", { status: 404 })
-    const stream = await runStreamingSupportChat(conversationId, content)
+    const stream = await runStreamingSupportChat(conversationId, content, {
+        conversationId,
+        userEmail: session.user.email,
+        userId: session.user.id,
+        userName: session.user.name
+    })
     return new Response(stream, { headers: streamHeaders })
 }

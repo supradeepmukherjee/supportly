@@ -1,7 +1,6 @@
 "use server";
 
 import { auth } from "@/lib/auth";
-import db from "@/lib/db";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { signInSchema, signUpSchema } from "../schemas";
